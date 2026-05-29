@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>2 BHK कंकड़बाग — घर मिलाओ</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    .detail-grid { display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; padding: 2rem 0; }
+    .detail-main { }
+    .img-gallery { background: #e8f0fe; border-radius: 12px; height: 240px; display: flex; align-items: center; justify-content: center; font-size: 5rem; margin-bottom: 1.25rem; }
+    .thumb-row { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .thumb { width: 70px; height: 55px; background: #dbeafe; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; cursor: pointer; border: 2px solid transparent; }
+    .thumb.active { border-color: #1a56db; }
+    .detail-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; }
+    .detail-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #f3f4f6; }
+    .amenity-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .amenity { background: #f3f4f6; padding: 0.35rem 0.75rem; border-radius: 50px; font-size: 0.8rem; color: #374151; }
+    .info-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #f3f4f6; font-size: 0.875rem; }
+    .info-row:last-child { border-bottom: none; }
+    .info-row span:first-child { color: #6b7280; }
+    .info-row span:last-child { font-weight: 500; }
+    .sticky-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.5rem; position: sticky; top: 80px; }
+    .rent-display { font-size: 2rem; font-weight: 700; color: #1a56db; margin-bottom: 0.25rem; }
+    .rent-display small { font-size: 1rem; font-weight: 400; color: #6b7280; }
+    .landlord-blur { background: #f3f4f6; border-radius: 8px; padding: 1rem; margin: 1rem 0; text-align: center; }
+    .blur-text { filter: blur(4px); font-size: 1.1rem; font-weight: 600; user-select: none; }
+    .unlock-btn { width: 100%; padding: 0.75rem; background: #059669; color: white; border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; margin-bottom: 0.5rem; }
+    .unlock-btn:hover { background: #047857; }
+    .verified-banner { background: #d1fae5; color: #065f46; padding: 0.6rem 0.875rem; border-radius: 8px; font-size: 0.8rem; font-weight: 500; margin-bottom: 1rem; }
+    @media(max-width:768px) { .detail-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="../index.html" class="logo">🏠 घर मिलाओ</a>
+    <div class="nav-btns">
+      <a href="register.html" class="btn-outline">पंजीकरण</a>
+      <a href="login.html" class="btn-primary">लॉगिन</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <p style="font-size:0.85rem;color:#6b7280;padding:1rem 0">
+    <a href="../index.html" style="color:#1a56db;text-decoration:none">होम</a> →
+    <a href="listings.html" style="color:#1a56db;text-decoration:none"> मकान खोजें</a> →
+    2 BHK कंकड़बाग
+  </p>
+
+  <div class="detail-grid">
+    <div class="detail-main">
+      <div class="img-gallery">🏢</div>
+      <div class="thumb-row">
+        <div class="thumb active">🏢</div>
+        <div class="thumb">🛏️</div>
+        <div class="thumb">🚿</div>
+        <div class="thumb">🪟</div>
+        <div class="thumb">🍳</div>
+      </div>
+
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem">
+        <div>
+          <h1 style="font-size:1.4rem;font-weight:700;margin-bottom:0.25rem">2 BHK फ्लैट, कंकड़बाग</h1>
+          <p style="color:#6b7280;font-size:0.9rem">📍 कंकड़बाग, पटना, बिहार — 800020</p>
+        </div>
+        <div style="display:flex;gap:0.4rem">
+          <span class="badge verified" style="font-size:0.78rem;padding:0.3rem 0.75rem">✅ सत्यापित मकान मालिक</span>
+          <span class="badge premium" style="font-size:0.78rem;padding:0.3rem 0.75rem">⭐ प्रीमियम</span>
+        </div>
+      </div>
+
+      <div class="detail-card">
+        <h3>📋 मकान की जानकारी</h3>
+        <div class="info-row"><span>मकान का प्रकार</span><span>2 BHK फ्लैट</span></div>
+        <div class="info-row"><span>मासिक किराया</span><span style="color:#1a56db;font-weight:700">₹८,५०० / माह</span></div>
+        <div class="info-row"><span>सुरक्षा राशि</span><span>₹१७,०००</span></div>
+        <div class="info-row"><span>मंजिल</span><span>दूसरी मंजिल (कुल ४)</span></div>
+        <div class="info-row"><span>फर्निशिंग</span><span>फर्निश्ड</span></div>
+        <div class="info-row"><span>कब से उपलब्ध</span><span>तुरंत</span></div>
+        <div class="info-row"><span>किरायेदार पसंद</span><span>परिवार / नौकरीपेशा</span></div>
+      </div>
+
+      <div class="detail-card">
+        <h3>✨ सुविधाएं</h3>
+        <div class="amenity-grid">
+          <span class="amenity">🚗 पार्किंग</span>
+          <span class="amenity">🛗 लिफ्ट</span>
+          <span class="amenity">💧 पानी 24/7</span>
+          <span class="amenity">⚡ बिजली बैकअप</span>
+          <span class="amenity">📶 वाई-फाई रेडी</span>
+          <span class="amenity">🔒 सुरक्षा गार्ड</span>
+          <span class="amenity">🌿 बगीचा</span>
+        </div>
+      </div>
+
+      <div class="detail-card">
+        <h3>📍 स्थान</h3>
+        <div style="background:#e8f0fe;border-radius:8px;height:180px;display:flex;align-items:center;justify-content:center;color:#1a56db;font-size:0.9rem;font-weight:500">
+          🗺️ नक्शा यहाँ दिखेगा (Google Maps API से)
+        </div>
+        <p style="font-size:0.82rem;color:#6b7280;margin-top:0.75rem">
+          • पटना जंक्शन से ३ किमी<br/>
+          • PMCH अस्पताल से १.५ किमी<br/>
+          • बाजार से ५०० मीटर
+        </p>
+      </div>
+    </div>
+
+    <!-- दाईं तरफ संपर्क कार्ड -->
+    <div>
+      <div class="sticky-card">
+        <div class="rent-display">₹८,५०० <small>/ माह</small></div>
+        <p style="font-size:0.8rem;color:#6b7280;margin-bottom:1rem">+ ₹१७,००० सुरक्षा राशि</p>
+
+        <div class="verified-banner">
+          ✅ मकान मालिक आधार + पैन सत्यापित है
+        </div>
+
+        <div class="landlord-blur">
+          <p style="font-size:0.75rem;color:#6b7280;margin-bottom:0.5rem">मकान मालिक का नाम</p>
+          <p class="blur-text">राम कुमार शर्मा</p>
+          <p style="font-size:0.75rem;color:#6b7280;margin:0.5rem 0">मोबाइल नंबर</p>
+          <p class="blur-text">📞 98XXXXXXXX</p>
+        </div>
+
+        <button class="unlock-btn" onclick="unlockContact()">
+          🔓 संपर्क नंबर देखें (मुफ्त)
+        </button>
+        <p style="font-size:0.75rem;color:#6b7280;text-align:center">
+          पंजीकरण और आधार सत्यापन के बाद दिखेगा
+        </p>
+
+        <div style="border-top:1px solid #f3f4f6;margin-top:1rem;padding-top:1rem">
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:#6b7280">
+            <span>👁️ आज देखा गया</span><span style="font-weight:600;color:#111">२४ बार</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:#6b7280;margin-top:0.4rem">
+            <span>📅 लिस्ट किया</span><span style="font-weight:600;color:#111">२ दिन पहले</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer"><div class="footer-bottom"><p>© २०२४ घर मिलाओ। सर्वाधिकार सुरक्षित।</p></div></footer>
+
+<script>
+function unlockContact() {
+  const confirmed = confirm('संपर्क नंबर देखने के लिए पंजीकरण करना होगा। क्या आप पंजीकरण करना चाहते हैं?');
+  if (confirmed) window.location.href = 'register.html';
+}
+</script>
+</body>
+</html>

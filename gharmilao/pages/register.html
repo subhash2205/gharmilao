@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>किरायेदार पंजीकरण — घर मिलाओ</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="../index.html" class="logo">🏠 घर मिलाओ</a>
+    <div class="nav-btns">
+      <a href="login.html" class="btn-outline">लॉगिन</a>
+    </div>
+  </div>
+</nav>
+
+<section class="form-page container">
+  <div class="form-card">
+    <h2>👤 किरायेदार पंजीकरण</h2>
+    <p class="subtitle">मकान मालिक का नंबर देखने के लिए पंजीकरण करें</p>
+
+    <div class="form-group">
+      <label>पूरा नाम *</label>
+      <input type="text" placeholder="अपना पूरा नाम लिखें" required/>
+    </div>
+    <div class="form-group">
+      <label>मोबाइल नंबर *</label>
+      <div class="otp-row">
+        <input type="tel" id="tPhoneInput" placeholder="10 अंक का मोबाइल नंबर" maxlength="10"/>
+        <button class="otp-btn" onclick="sendTenantOTP()">OTP भेजें</button>
+      </div>
+    </div>
+    <div class="form-group" id="tOtpField" style="display:none">
+      <label>OTP डालें *</label>
+      <div class="otp-row">
+        <input type="text" id="tOtpInput" placeholder="OTP" maxlength="6"/>
+        <button class="otp-btn" onclick="verifyTenantOTP()">जाँचें</button>
+      </div>
+      <small style="color:#6b7280;font-size:0.75rem">परीक्षण OTP: 1234</small>
+    </div>
+
+    <div class="form-group">
+      <label>आधार नंबर *</label>
+      <input type="text" placeholder="12 अंक का आधार नंबर" maxlength="12"/>
+    </div>
+    <div class="form-group">
+      <label>आधार कार्ड की फोटो *</label>
+      <input type="file" accept="image/*,.pdf"/>
+    </div>
+    <div class="form-group">
+      <label>ईमेल (वैकल्पिक)</label>
+      <input type="email" placeholder="आपका ईमेल पता"/>
+    </div>
+
+    <div class="form-group">
+      <label>आप मकान कहाँ खोज रहे हैं? *</label>
+      <input type="text" placeholder="जैसे: पटना, कंकड़बाग" required/>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>बजट (₹/माह) *</label>
+        <select required>
+          <option>₹2,000 — ₹5,000</option>
+          <option>₹5,000 — ₹10,000</option>
+          <option>₹10,000 — ₹20,000</option>
+          <option>₹20,000 से अधिक</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>BHK चाहिए *</label>
+        <select required>
+          <option>एकल कमरा</option>
+          <option>1 BHK</option>
+          <option>2 BHK</option>
+          <option>3 BHK</option>
+          <option>PG</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-primary" style="width:100%;margin-top:0.5rem" onclick="registerTenant()">
+      ✅ पंजीकरण करें और मकान खोजें
+    </button>
+
+    <p style="text-align:center;font-size:0.8rem;color:#6b7280;margin-top:1rem">
+      पहले से खाता है? <a href="login.html" style="color:#1a56db">लॉगिन करें</a>
+    </p>
+  </div>
+</section>
+
+<script>
+function sendTenantOTP() {
+  const phone = document.getElementById('tPhoneInput').value;
+  if (!phone || phone.length < 10) { alert('सही मोबाइल नंबर डालें'); return; }
+  document.getElementById('tOtpField').style.display = 'block';
+  alert('OTP भेजा गया! (परीक्षण OTP: 1234)');
+}
+function verifyTenantOTP() {
+  const otp = document.getElementById('tOtpInput').value;
+  if (otp === '1234') { alert('✅ मोबाइल सत्यापित!'); }
+  else { alert('गलत OTP'); }
+}
+function registerTenant() {
+  alert('🎉 पंजीकरण सफल!\nअब आप सत्यापित मकान मालिकों का संपर्क देख सकते हैं।');
+  window.location.href = 'listings.html';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>मकान खोजें — घर मिलाओ</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    .listings-page { display: grid; grid-template-columns: 280px 1fr; gap: 1.5rem; padding: 2rem 0; }
+    .sidebar { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.25rem; height: fit-content; }
+    .sidebar h3 { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; }
+    .filter-group { margin-bottom: 1.25rem; }
+    .filter-group label { font-size: 0.8rem; font-weight: 600; color: #374151; display: block; margin-bottom: 0.4rem; }
+    .filter-group select, .filter-group input { width: 100%; padding: 0.5rem 0.75rem; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 0.85rem; font-family: 'Poppins', sans-serif; }
+    .range-row { display: flex; gap: 0.5rem; align-items: center; font-size: 0.8rem; }
+    .range-row input { flex: 1; }
+    .apply-btn { width: 100%; padding: 0.6rem; background: #1a56db; color: white; border: none; border-radius: 8px; font-size: 0.875rem; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; }
+    .results-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .results-header h2 { font-size: 1.1rem; font-weight: 600; }
+    .sort-select { border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.4rem 0.75rem; font-size: 0.85rem; font-family: 'Poppins', sans-serif; }
+    @media(max-width:768px) { .listings-page { grid-template-columns: 1fr; } .sidebar { display: none; } }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="../index.html" class="logo">🏠 घर मिलाओ</a>
+    <div class="nav-btns">
+      <a href="register.html" class="btn-outline">पंजीकरण</a>
+      <a href="login.html" class="btn-primary">लॉगिन</a>
+    </div>
+  </div>
+</nav>
+
+<div style="background:#1a56db;padding:1rem 0">
+  <div class="container">
+    <div class="search-box" style="margin:0;max-width:100%">
+      <input type="text" placeholder="इलाका, शहर या मोहल्ला..."/>
+      <select><option>BHK चुनें</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>एकल कमरा</option><option>PG</option></select>
+      <button>🔍 खोजें</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="listings-page">
+
+    <div class="sidebar">
+      <h3>🔧 फ़िल्टर करें</h3>
+      <div class="filter-group">
+        <label>शहर</label>
+        <select><option>पटना</option><option>गया</option><option>मुजफ्फरपुर</option><option>भागलपुर</option></select>
+      </div>
+      <div class="filter-group">
+        <label>किराया (₹/माह)</label>
+        <div class="range-row">
+          <input type="number" placeholder="न्यूनतम"/>
+          <span>—</span>
+          <input type="number" placeholder="अधिकतम"/>
+        </div>
+      </div>
+      <div class="filter-group">
+        <label>मकान का प्रकार</label>
+        <select><option>सभी</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>एकल कमरा</option><option>PG</option></select>
+      </div>
+      <div class="filter-group">
+        <label>फर्निशिंग</label>
+        <select><option>सभी</option><option>फर्निश्ड</option><option>अर्ध-फर्निश्ड</option><option>अनफर्निश्ड</option></select>
+      </div>
+      <div class="filter-group">
+        <label>सुविधाएं</label>
+        <div style="display:flex;flex-direction:column;gap:0.4rem;margin-top:0.25rem">
+          <label style="font-weight:400;font-size:0.82rem"><input type="checkbox"/> पार्किंग</label>
+          <label style="font-weight:400;font-size:0.82rem"><input type="checkbox"/> लिफ्ट</label>
+          <label style="font-weight:400;font-size:0.82rem"><input type="checkbox"/> वाई-फाई</label>
+          <label style="font-weight:400;font-size:0.82rem"><input type="checkbox"/> AC</label>
+          <label style="font-weight:400;font-size:0.82rem"><input type="checkbox"/> बिजली बैकअप</label>
+        </div>
+      </div>
+      <button class="apply-btn">फ़िल्टर लगाएं</button>
+    </div>
+
+    <div>
+      <div class="results-header">
+        <h2>पटना में <span style="color:#1a56db">४२</span> मकान मिले</h2>
+        <select class="sort-select"><option>नवीनतम पहले</option><option>कम किराया पहले</option><option>अधिक किराया पहले</option></select>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card"><div class="card-img">🏢</div><div class="card-body"><div class="card-badges"><span class="badge verified">✅ सत्यापित</span><span class="badge new">नया</span></div><h3>2 BHK फ्लैट, कंकड़बाग</h3><p class="location">📍 पटना, बिहार</p><p class="rent">₹८,५०० / माह</p><p class="details">फर्निश्ड • दूसरी मंजिल • पार्किंग</p><a href="listing-detail.html" class="contact-btn">संपर्क देखें</a></div></div>
+        <div class="card"><div class="card-img">🏠</div><div class="card-body"><div class="card-badges"><span class="badge verified">✅ सत्यापित</span><span class="badge premium">⭐ प्रीमियम</span></div><h3>1 BHK, राजेंद्र नगर</h3><p class="location">📍 पटना, बिहार</p><p class="rent">₹५,२०० / माह</p><p class="details">अर्ध-फर्निश्ड • तीसरी मंजिल</p><a href="listing-detail.html" class="contact-btn">संपर्क देखें</a></div></div>
+        <div class="card"><div class="card-img">🚪</div><div class="card-body"><div class="card-badges"><span class="badge verified">✅ सत्यापित</span></div><h3>एकल कमरा, बोरिंग रोड</h3><p class="location">📍 पटना, बिहार</p><p class="rent">₹३,००० / माह</p><p class="details">अनफर्निश्ड • ग्राउंड फ्लोर</p><a href="listing-detail.html" class="contact-btn">संपर्क देखें</a></div></div>
+        <div class="card"><div class="card-img">🏗️</div><div class="card-body"><div class="card-badges"><span class="badge verified">✅ सत्यापित</span></div><h3>2 BHK, पाटलिपुत्र कॉलोनी</h3><p class="location">📍 पटना, बिहार</p><p class="rent">₹१०,००० / माह</p><p class="details">फर्निश्ड • चौथी मंजिल • लिफ्ट</p><a href="listing-detail.html" class="contact-btn">संपर्क देखें</a></div></div>
+        <div class="card"><div class="card-img">🛏️</div><div class="card-body"><div class="card-badges"><span class="badge verified">✅ सत्यापित</span></div><h3>PG (लड़के), गर्दनीबाग</h3><p class="location">📍 पटना, बिहार</p><p class="rent">₹४,५०० / माह</p><p class="details">खाना शामिल • वाई-फाई • AC</p><a href="listing-detail.html" class="contact-btn">संपर्क देखें</a></div></div>
+        <div class="card"><div class="card-img">🏡</div><div class="card-body"><div class="card-badges"><span class="badge verified">✅ सत्यापित</span><span class="badge premium">⭐ प्रीमियम</span></div><h3>1 BHK, अशोक राजपथ</h3><p class="location">📍 पटना, बिहार</p><p class="rent">₹६,००० / माह</p><p class="details">फर्निश्ड • दूसरी मंजिल</p><a href="listing-detail.html" class="contact-btn">संपर्क देखें</a></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer"><div class="footer-bottom"><p>© २०२४ घर मिलाओ। सर्वाधिकार सुरक्षित।</p></div></footer>
+</body>
+</html>

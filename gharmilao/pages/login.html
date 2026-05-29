@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>लॉगिन — घर मिलाओ</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="../index.html" class="logo">🏠 घर मिलाओ</a>
+  </div>
+</nav>
+<section class="form-page container">
+  <div class="form-card" style="max-width:420px">
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="font-size:3rem">🏠</div>
+      <h2 style="margin-bottom:0.25rem">वापस आने पर स्वागत है!</h2>
+      <p class="subtitle">अपने खाते में लॉगिन करें</p>
+    </div>
+
+    <div style="display:flex;gap:0.5rem;margin-bottom:1.5rem">
+      <button id="tabMobile" class="ftab active" style="flex:1;border-radius:8px" onclick="switchTab('mobile')">📱 मोबाइल से</button>
+      <button id="tabPass" class="ftab" style="flex:1;border-radius:8px" onclick="switchTab('pass')">🔑 पासवर्ड से</button>
+    </div>
+
+    <div id="mobileLogin">
+      <div class="form-group">
+        <label>मोबाइल नंबर</label>
+        <div class="otp-row">
+          <input type="tel" id="loginPhone" placeholder="10 अंक का नंबर" maxlength="10"/>
+          <button class="otp-btn" onclick="sendLoginOTP()">OTP भेजें</button>
+        </div>
+      </div>
+      <div class="form-group" id="loginOtpField" style="display:none">
+        <label>OTP डालें</label>
+        <input type="text" id="loginOtp" placeholder="OTP" maxlength="6"/>
+        <small style="color:#6b7280;font-size:0.75rem">परीक्षण OTP: 1234</small>
+      </div>
+      <button class="btn-primary" style="width:100%" onclick="doLogin()">लॉगिन करें</button>
+    </div>
+
+    <div id="passLogin" style="display:none">
+      <div class="form-group">
+        <label>मोबाइल नंबर / ईमेल</label>
+        <input type="text" placeholder="मोबाइल या ईमेल"/>
+      </div>
+      <div class="form-group">
+        <label>पासवर्ड</label>
+        <input type="password" placeholder="पासवर्ड"/>
+      </div>
+      <div style="text-align:right;margin-bottom:1rem">
+        <a href="#" style="color:#1a56db;font-size:0.8rem">पासवर्ड भूल गए?</a>
+      </div>
+      <button class="btn-primary" style="width:100%" onclick="doLogin()">लॉगिन करें</button>
+    </div>
+
+    <p style="text-align:center;font-size:0.82rem;color:#6b7280;margin-top:1.25rem">
+      खाता नहीं है? <a href="register.html" style="color:#1a56db;font-weight:600">अभी बनाएं</a>
+    </p>
+    <p style="text-align:center;font-size:0.8rem;color:#6b7280;margin-top:0.5rem">
+      मकान मालिक हैं? <a href="landlord-register.html" style="color:#1a56db">यहाँ पंजीकरण करें</a>
+    </p>
+  </div>
+</section>
+<script>
+function switchTab(t) {
+  document.getElementById('mobileLogin').style.display = t === 'mobile' ? 'block' : 'none';
+  document.getElementById('passLogin').style.display = t === 'pass' ? 'block' : 'none';
+  document.getElementById('tabMobile').classList.toggle('active', t === 'mobile');
+  document.getElementById('tabPass').classList.toggle('active', t === 'pass');
+}
+function sendLoginOTP() {
+  const p = document.getElementById('loginPhone').value;
+  if (!p || p.length < 10) { alert('सही नंबर डालें'); return; }
+  document.getElementById('loginOtpField').style.display = 'block';
+  alert('OTP भेजा गया! (परीक्षण OTP: 1234)');
+}
+function doLogin() {
+  alert('✅ लॉगिन सफल! होम पर जा रहे हैं।');
+  window.location.href = '../index.html';
+}
+</script>
+</body>
+</html>

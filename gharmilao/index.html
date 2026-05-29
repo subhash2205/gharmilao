@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>घर मिलाओ — सत्यापित किराये के मकान</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- नेवबार -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <div class="logo">🏠 घर मिलाओ</div>
+    <ul class="nav-links">
+      <li><a href="index.html">होम</a></li>
+      <li><a href="pages/listings.html">मकान खोजें</a></li>
+      <li><a href="pages/landlord-register.html">मकान लिस्ट करें</a></li>
+      <li><a href="pages/how-it-works.html">कैसे काम करता है</a></li>
+    </ul>
+    <div class="nav-btns">
+      <a href="pages/login.html" class="btn-outline">लॉगिन</a>
+      <a href="pages/register.html" class="btn-primary">पंजीकरण</a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- हीरो सेक्शन -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">✅ आधार + पैन सत्यापित मकान मालिक</div>
+    <h1>अपने शहर में<br/><span class="highlight">सत्यापित किराये का</span><br/>मकान खोजें</h1>
+    <p class="hero-sub">बिना दलाल के। सीधे मकान मालिक से। पूरी तरह सुरक्षित।</p>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="इलाका, शहर या मोहल्ला लिखें..."/>
+      <select id="bhkSelect">
+        <option value="">BHK चुनें</option>
+        <option>1 BHK</option>
+        <option>2 BHK</option>
+        <option>3 BHK</option>
+        <option>एकल कमरा</option>
+        <option>PG / हॉस्टल</option>
+      </select>
+      <button onclick="searchListings()">🔍 खोजें</button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">१,२००+</span><span class="stat-label">सत्यापित मकान</span></div>
+      <div class="stat"><span class="stat-num">८५०+</span><span class="stat-label">मकान मालिक</span></div>
+      <div class="stat"><span class="stat-num">१५+</span><span class="stat-label">शहर</span></div>
+      <div class="stat"><span class="stat-num">₹०</span><span class="stat-label">दलाली शुल्क</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- फ़िल्टर और लिस्टिंग -->
+<section class="listings-section container">
+  <div class="section-header">
+    <h2>ताज़ा मकान</h2>
+    <a href="pages/listings.html" class="view-all">सभी देखें →</a>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="ftab active" onclick="filterTab(this,'all')">सभी</button>
+    <button class="ftab" onclick="filterTab(this,'1bhk')">1 BHK</button>
+    <button class="ftab" onclick="filterTab(this,'2bhk')">2 BHK</button>
+    <button class="ftab" onclick="filterTab(this,'room')">एकल कमरा</button>
+    <button class="ftab" onclick="filterTab(this,'pg')">PG</button>
+  </div>
+
+  <div class="cards-grid" id="listingsGrid">
+
+    <div class="card" data-type="2bhk">
+      <div class="card-img">🏢</div>
+      <div class="card-body">
+        <div class="card-badges">
+          <span class="badge verified">✅ सत्यापित</span>
+          <span class="badge new">नया</span>
+        </div>
+        <h3>2 BHK फ्लैट, कंकड़बाग</h3>
+        <p class="location">📍 पटना, बिहार</p>
+        <p class="rent">₹८,५०० / माह</p>
+        <p class="details">फर्निश्ड • दूसरी मंजिल • पार्किंग</p>
+        <a href="pages/listing-detail.html" class="contact-btn">संपर्क देखें</a>
+      </div>
+    </div>
+
+    <div class="card" data-type="1bhk">
+      <div class="card-img">🏠</div>
+      <div class="card-body">
+        <div class="card-badges">
+          <span class="badge verified">✅ सत्यापित</span>
+          <span class="badge premium">⭐ प्रीमियम</span>
+        </div>
+        <h3>1 BHK, राजेंद्र नगर</h3>
+        <p class="location">📍 पटना, बिहार</p>
+        <p class="rent">₹५,२०० / माह</p>
+        <p class="details">अर्ध-फर्निश्ड • तीसरी मंजिल</p>
+        <a href="pages/listing-detail.html" class="contact-btn">संपर्क देखें</a>
+      </div>
+    </div>
+
+    <div class="card" data-type="room">
+      <div class="card-img">🚪</div>
+      <div class="card-body">
+        <div class="card-badges">
+          <span class="badge verified">✅ सत्यापित</span>
+        </div>
+        <h3>एकल कमरा, बोरिंग रोड</h3>
+        <p class="location">📍 पटना, बिहार</p>
+        <p class="rent">₹३,००० / माह</p>
+        <p class="details">अनफर्निश्ड • ग्राउंड फ्लोर</p>
+        <a href="pages/listing-detail.html" class="contact-btn">संपर्क देखें</a>
+      </div>
+    </div>
+
+    <div class="card" data-type="2bhk">
+      <div class="card-img">🏗️</div>
+      <div class="card-body">
+        <div class="card-badges">
+          <span class="badge verified">✅ सत्यापित</span>
+          <span class="badge new">नया</span>
+        </div>
+        <h3>2 BHK, पाटलिपुत्र कॉलोनी</h3>
+        <p class="location">📍 पटना, बिहार</p>
+        <p class="rent">₹१०,००० / माह</p>
+        <p class="details">फर्निश्ड • चौथी मंजिल • लिफ्ट</p>
+        <a href="pages/listing-detail.html" class="contact-btn">संपर्क देखें</a>
+      </div>
+    </div>
+
+    <div class="card" data-type="pg">
+      <div class="card-img">🛏️</div>
+      <div class="card-body">
+        <div class="card-badges">
+          <span class="badge verified">✅ सत्यापित</span>
+        </div>
+        <h3>PG (लड़के), गर्दनीबाग</h3>
+        <p class="location">📍 पटना, बिहार</p>
+        <p class="rent">₹४,५०० / माह</p>
+        <p class="details">खाना शामिल • वाई-फाई • AC</p>
+        <a href="pages/listing-detail.html" class="contact-btn">संपर्क देखें</a>
+      </div>
+    </div>
+
+    <div class="card" data-type="1bhk">
+      <div class="card-img">🏡</div>
+      <div class="card-body">
+        <div class="card-badges">
+          <span class="badge verified">✅ सत्यापित</span>
+          <span class="badge premium">⭐ प्रीमियम</span>
+        </div>
+        <h3>1 BHK, अशोक राजपथ</h3>
+        <p class="location">📍 पटना, बिहार</p>
+        <p class="rent">₹६,००० / माह</p>
+        <p class="details">फर्निश्ड • दूसरी मंजिल</p>
+        <a href="pages/listing-detail.html" class="contact-btn">संपर्क देखें</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- कैसे काम करता है -->
+<section class="how-section">
+  <div class="container">
+    <h2 class="center-title">कैसे काम करता है?</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-icon blue">📱</div>
+        <h4>मकान मालिक पंजीकरण</h4>
+        <p>मोबाइल ओटीपी + आधार + पैन से सत्यापन</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon green">🏘️</div>
+        <h4>मकान लिस्ट करें</h4>
+        <p>फोटो, किराया, सुविधाएं और पता भरें</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon amber">🔍</div>
+        <h4>किरायेदार खोजे</h4>
+        <p>इलाके, BHK और बजट से फ़िल्टर करें</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon purple">📞</div>
+        <h4>सीधे संपर्क करें</h4>
+        <p>आधार सत्यापन के बाद मकान मालिक का नंबर मिलेगा</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- मकान मालिक CTA -->
+<section class="cta-section container">
+  <div class="cta-box">
+    <div class="cta-text">
+      <h2>क्या आपके पास किराये का मकान है?</h2>
+      <p>आज ही लिस्ट करें — पहला महीना बिल्कुल मुफ्त!</p>
+    </div>
+    <a href="pages/landlord-register.html" class="btn-primary large">मकान लिस्ट करें →</a>
+  </div>
+</section>
+
+<!-- फुटर -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="logo">🏠 घर मिलाओ</div>
+      <p>बिना दलाल के सत्यापित किराये का मकान।</p>
+    </div>
+    <div class="footer-links">
+      <h5>सेवाएं</h5>
+      <a href="pages/listings.html">मकान खोजें</a>
+      <a href="pages/landlord-register.html">मकान लिस्ट करें</a>
+      <a href="pages/how-it-works.html">कैसे काम करता है</a>
+    </div>
+    <div class="footer-links">
+      <h5>कंपनी</h5>
+      <a href="#">हमारे बारे में</a>
+      <a href="#">गोपनीयता नीति</a>
+      <a href="#">नियम और शर्तें</a>
+      <a href="#">संपर्क करें</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© २०२४ घर मिलाओ। सर्वाधिकार सुरक्षित।</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

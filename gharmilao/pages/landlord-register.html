@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>मकान मालिक पंजीकरण — घर मिलाओ</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="../index.html" class="logo">🏠 घर मिलाओ</a>
+    <div class="nav-btns">
+      <a href="login.html" class="btn-outline">लॉगिन</a>
+    </div>
+  </div>
+</nav>
+
+<section class="form-page container">
+
+  <div class="progress-steps">
+    <div class="p-step active" id="step1-label">
+      <span class="p-num">1</span> मोबाइल
+    </div>
+    <div class="p-line"></div>
+    <div class="p-step" id="step2-label">
+      <span class="p-num">2</span> आधार
+    </div>
+    <div class="p-line"></div>
+    <div class="p-step" id="step3-label">
+      <span class="p-num">3</span> पैन
+    </div>
+    <div class="p-line"></div>
+    <div class="p-step" id="step4-label">
+      <span class="p-num">4</span> मकान विवरण
+    </div>
+  </div>
+
+  <!-- कदम 1 — मोबाइल -->
+  <div class="form-card" id="step1">
+    <h2>📱 मोबाइल सत्यापन</h2>
+    <p class="subtitle">पहले अपना मोबाइल नंबर सत्यापित करें</p>
+
+    <div class="form-group">
+      <label>पूरा नाम *</label>
+      <input type="text" id="fullname" placeholder="जैसे: राम कुमार शर्मा" required/>
+    </div>
+    <div class="form-group">
+      <label>मोबाइल नंबर *</label>
+      <div class="otp-row">
+        <input type="tel" id="phoneInput" placeholder="10 अंक का मोबाइल नंबर" maxlength="10" required/>
+        <button class="otp-btn" id="sendOtpBtn" onclick="sendOTP('phoneInput','sendOtpBtn')">OTP भेजें</button>
+      </div>
+    </div>
+    <div class="form-group" id="otpField" style="display:none">
+      <label>OTP डालें *</label>
+      <div class="otp-row">
+        <input type="text" id="otpInput" placeholder="6 अंक का OTP" maxlength="6"/>
+        <button class="otp-btn" onclick="verifyOTP()">जाँचें</button>
+      </div>
+      <small style="color:#6b7280;font-size:0.75rem">परीक्षण के लिए OTP: 1234</small>
+    </div>
+    <div id="mobileStatus" style="font-size:0.85rem;margin-bottom:1rem;color:#6b7280"></div>
+    <button class="btn-primary" style="width:100%" onclick="goToStep(2)">अगला कदम →</button>
+  </div>
+
+  <!-- कदम 2 — आधार -->
+  <div class="form-card" id="step2" style="display:none">
+    <h2>🪪 आधार सत्यापन</h2>
+    <p class="subtitle">अपना आधार नंबर दर्ज करें</p>
+
+    <div class="form-group">
+      <label>आधार नंबर *</label>
+      <input type="text" id="aadharNum" placeholder="12 अंक का आधार नंबर" maxlength="12" required/>
+    </div>
+    <div class="form-group">
+      <label>आधार कार्ड की फोटो अपलोड करें *</label>
+      <input type="file" accept="image/*,.pdf"/>
+      <small style="color:#6b7280;font-size:0.75rem">JPG, PNG या PDF (अधिकतम 5MB)</small>
+    </div>
+    <div class="form-group">
+      <label>आधार पर मोबाइल OTP *</label>
+      <div class="otp-row">
+        <input type="text" id="aadharOtp" placeholder="आधार से जुड़े नंबर पर OTP"/>
+        <button class="otp-btn" onclick="alert('OTP भेजा गया!')">OTP भेजें</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:0.75rem;margin-top:0.5rem">
+      <button class="btn-outline" style="flex:1" onclick="goToStep(1)">← वापस</button>
+      <button class="btn-primary" style="flex:2" onclick="goToStep(3)">आधार सत्यापित करें →</button>
+    </div>
+  </div>
+
+  <!-- कदम 3 — पैन -->
+  <div class="form-card" id="step3" style="display:none">
+    <h2>📄 पैन कार्ड सत्यापन</h2>
+    <p class="subtitle">मकान लिस्ट करने के लिए पैन जरूरी है</p>
+
+    <div class="form-group">
+      <label>पैन नंबर *</label>
+      <input type="text" id="panNum" placeholder="जैसे: ABCDE1234F" maxlength="10" style="text-transform:uppercase" required/>
+    </div>
+    <div class="form-group">
+      <label>पैन कार्ड की फोटो अपलोड करें *</label>
+      <input type="file" accept="image/*,.pdf"/>
+    </div>
+    <div class="form-group">
+      <label>जन्म तिथि (पैन के अनुसार) *</label>
+      <input type="date" required/>
+    </div>
+
+    <div class="verify-box">
+      <div class="verify-row"><span>📱 मोबाइल</span><span class="v-done">✅ सत्यापित</span></div>
+      <div class="verify-row"><span>🪪 आधार</span><span class="v-done">✅ सत्यापित</span></div>
+      <div class="verify-row"><span>📄 पैन</span><span class="v-pending">⏳ प्रतीक्षा में</span></div>
+    </div>
+
+    <div style="display:flex;gap:0.75rem;margin-top:1rem">
+      <button class="btn-outline" style="flex:1" onclick="goToStep(2)">← वापस</button>
+      <button class="btn-primary" style="flex:2" onclick="goToStep(4)">पैन सत्यापित करें →</button>
+    </div>
+  </div>
+
+  <!-- कदम 4 — मकान विवरण -->
+  <div class="form-card" id="step4" style="display:none">
+    <h2>🏘️ मकान की जानकारी</h2>
+    <p class="subtitle">अपने मकान का विवरण भरें</p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>मकान का प्रकार *</label>
+        <select required>
+          <option value="">चुनें</option>
+          <option>1 BHK फ्लैट</option>
+          <option>2 BHK फ्लैट</option>
+          <option>3 BHK फ्लैट</option>
+          <option>एकल कमरा</option>
+          <option>PG / हॉस्टल</option>
+          <option>पूरा मकान</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>मासिक किराया (₹) *</label>
+        <input type="number" placeholder="जैसे: 8500" required/>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>शहर *</label>
+        <input type="text" placeholder="जैसे: पटना" required/>
+      </div>
+      <div class="form-group">
+        <label>इलाका / मोहल्ला *</label>
+        <input type="text" placeholder="जैसे: कंकड़बाग" required/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>पूरा पता *</label>
+      <textarea rows="2" placeholder="मकान नंबर, गली, मोहल्ला..." required></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>फर्निशिंग</label>
+        <select>
+          <option>फर्निश्ड</option>
+          <option>अर्ध-फर्निश्ड</option>
+          <option>अनफर्निश्ड</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>मंजिल</label>
+        <select>
+          <option>ग्राउंड फ्लोर</option>
+          <option>पहली मंजिल</option>
+          <option>दूसरी मंजिल</option>
+          <option>तीसरी मंजिल</option>
+          <option>चौथी मंजिल +</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>सुविधाएं</label>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem">
+        <label style="display:flex;align-items:center;gap:0.3rem;font-size:0.85rem;font-weight:400"><input type="checkbox"/> पार्किंग</label>
+        <label style="display:flex;align-items:center;gap:0.3rem;font-size:0.85rem;font-weight:400"><input type="checkbox"/> लिफ्ट</label>
+        <label style="display:flex;align-items:center;gap:0.3rem;font-size:0.85rem;font-weight:400"><input type="checkbox"/> पानी 24/7</label>
+        <label style="display:flex;align-items:center;gap:0.3rem;font-size:0.85rem;font-weight:400"><input type="checkbox"/> बिजली बैकअप</label>
+        <label style="display:flex;align-items:center;gap:0.3rem;font-size:0.85rem;font-weight:400"><input type="checkbox"/> वाई-फाई</label>
+        <label style="display:flex;align-items:center;gap:0.3rem;font-size:0.85rem;font-weight:400"><input type="checkbox"/> AC</label>
+        <label style="display:flex;align-items:center;gap:0.3rem;font-size:0.85rem;font-weight:400"><input type="checkbox"/> सुरक्षा गार्ड</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>मकान की फोटो अपलोड करें</label>
+      <input type="file" accept="image/*" multiple/>
+      <small style="color:#6b7280;font-size:0.75rem">अधिकतम 5 फोटो (JPG/PNG)</small>
+    </div>
+
+    <div style="display:flex;gap:0.75rem;margin-top:0.5rem">
+      <button class="btn-outline" style="flex:1" onclick="goToStep(3)">← वापस</button>
+      <button class="btn-primary" style="flex:2" onclick="submitListing()">✅ मकान लिस्ट करें</button>
+    </div>
+  </div>
+
+</section>
+
+<script src="../js/main.js"></script>
+<script>
+function goToStep(n) {
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById('step' + i).style.display = 'none';
+    const label = document.getElementById('step' + i + '-label');
+    label.classList.remove('active', 'done');
+    if (i < n) label.classList.add('done');
+  }
+  document.getElementById('step' + n).style.display = 'block';
+  document.getElementById('step' + n + '-label').classList.add('active');
+  if (n === 1) {
+    document.getElementById('otpField').style.display = 'block';
+  }
+  window.scrollTo(0, 0);
+}
+
+function sendOTP(inputId, btnId) {
+  const phone = document.getElementById(inputId)?.value;
+  if (!phone || phone.length < 10) { alert('कृपया 10 अंक का मोबाइल नंबर डालें'); return; }
+  document.getElementById('otpField').style.display = 'block';
+  const btn = document.getElementById(btnId);
+  btn.textContent = 'भेजा ✓'; btn.disabled = true;
+  setTimeout(() => { btn.textContent = 'दोबारा भेजें'; btn.disabled = false; }, 30000);
+  alert('OTP भेजा गया! (परीक्षण OTP: 1234)');
+}
+
+function verifyOTP() {
+  const otp = document.getElementById('otpInput')?.value;
+  if (otp === '1234') {
+    document.getElementById('mobileStatus').textContent = '✅ मोबाइल सत्यापित हो गया';
+    document.getElementById('mobileStatus').style.color = '#059669';
+  } else { alert('गलत OTP'); }
+}
+
+function submitListing() {
+  alert('🎉 बधाई हो! आपका मकान लिस्टिंग के लिए जमा हो गया।\nव्यवस्थापक 24 घंटे में मंजूरी देगा।');
+  window.location.href = '../index.html';
+}
+</script>
+</body>
+</html>
